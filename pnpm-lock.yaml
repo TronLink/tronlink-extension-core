@@ -43,7 +43,6 @@ overrides:
   js-yaml: 4.3.2
   launch-editor: 2.14.2
   websocket-driver: 0.8.1
-  webpack-dev-middleware: 7.4.6
   browserslist: 4.28.8
   proxy-addr: 2.0.8
   compression: 1.8.2
