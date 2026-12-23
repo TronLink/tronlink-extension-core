@@ -88,7 +88,7 @@
   "pnpm": {
     "overrides": {
       "braces": "3.0.3",
-      "axios": "1.20.0",
+      "axios": "1.22.0",
       "elliptic": "6.6.1",
       "micromatch": "4.0.8",
       "express": "4.20.0",
