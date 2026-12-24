@@ -357,12 +357,12 @@ Coverage is emitted to `coverage/` by default. Mainnet code paths are tested aga
 Release tarballs published to npm are signed. To verify a downloaded artifact, import the build key and check the signature:
 
 ```
-pub:  7B910EA80207596075E6D7BA5D34F7A6550473BA
+pub:  C5A30CD9A99B0BB19505D6D62C03195F1223B148
 uid:  build_tronlink <build@tronlink.org>
 ```
 
 ```bash
-gpg --recv-keys 7B910EA80207596075E6D7BA5D34F7A6550473BA
+gpg --recv-keys C5A30CD9A99B0BB19505D6D62C03195F1223B148
 gpg --verify <package>.tgz.asc <package>.tgz
 ```
 
