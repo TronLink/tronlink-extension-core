@@ -354,7 +354,9 @@ Coverage is emitted to `coverage/` by default. Mainnet code paths are tested aga
 
 ## Package Verification (GPG)
 
-Release tarballs published to npm are signed. To verify a downloaded artifact, import the build key and check the signature:
+Release tarballs published to npm are signed. The signing key was rotated in version 1.1.5.
+
+Version 1.1.5 and later:
 
 ```
 pub:  C5A30CD9A99B0BB19505D6D62C03195F1223B148
@@ -365,6 +367,20 @@ uid:  build_tronlink <build@tronlink.org>
 gpg --recv-keys C5A30CD9A99B0BB19505D6D62C03195F1223B148
 gpg --verify <package>.tgz.asc <package>.tgz
 ```
+
+Version 1.1.4 and earlier:
+
+```
+pub:  7B910EA80207596075E6D7BA5D34F7A6550473BA
+uid:  build_tronlink <build@tronlink.org>
+```
+
+```bash
+gpg --recv-keys 7B910EA80207596075E6D7BA5D34F7A6550473BA
+gpg --verify <package>.tgz.asc <package>.tgz
+```
+
+The previous key will expire soon. Use it only to verify versions 1.1.4 and earlier. After it expires, gpg will add a note that the key has expired.
 
 A failed signature check is a security incident — please do not install the package.
 
