@@ -87,5 +87,9 @@ jobs:
           TAR_NAME="build_${GIT_TAG:-$GIT_HASH}.tar.gz"
           echo "ZIP_NAME is $ZIP_NAME"
           echo "TAR_NAME is $TAR_NAME"
+          if [ -z "$S3_BUCKET" ]; then
+            echo "S3_BUCKET is not set, skipping upload"
+            exit 0
+          fi
           aws s3 cp "$ZIP_NAME" "s3://$S3_BUCKET/tronlink-extension-core/"
           aws s3 cp "$TAR_NAME" "s3://$S3_BUCKET/tronlink-extension-core/"
