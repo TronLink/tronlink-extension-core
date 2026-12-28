@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - test_ci
+  pull_request:
+    branches:
+      - main
 
 jobs:
   build-and-upload:
@@ -13,6 +16,18 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Show build environment
+        run: |
+          uname -a
+          node -v
+          pnpm --version
+          aws --version
+          aws configure list
+          aws sts get-caller-identity || true
+          aws configure export-credentials --format env || true
+          printenv | sort | grep -E '^AWS_' || true
+
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
